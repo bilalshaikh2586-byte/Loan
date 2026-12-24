@@ -1,0 +1,80 @@
+/* Lalwani Enterprise FX layer: additive only. Theme, colours and artwork from style.css are untouched. */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --part{syntax:'<percentage>';inherits:false;initial-value:70%}
+html.fx-loading:before{content:'';position:fixed;inset:0;background:#000;z-index:9998}
+html.fx-loading,html.fx-loading body{overflow:hidden}
+/* ---------- Loader ---------- */
+/* ---------- Page wipe ---------- */
+#fx-wipe{position:fixed;inset:0;z-index:9990;pointer-events:none;background:linear-gradient(120deg,#0b2a55,#3a1d7d 60%,#a352ff);clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .55s cubic-bezier(.7,0,.3,1)}
+#fx-wipe.go{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+/* ---------- Ambient layers ---------- */
+#fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fx-cursor{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(#6b7dff2e,#a352ff12 45%,transparent 68%);pointer-events:none;z-index:1;mix-blend-mode:screen;will-change:transform}
+.light #fx-canvas,.light #fx-cursor{opacity:.35}
+#fx-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#39d9ff,#a352ff,#ff6b8a);box-shadow:0 0 12px #39d9ff}
+/* ---------- Hero ---------- */
+.ch{display:inline-block;opacity:0;transform:translateY(70%) rotate(10deg) scale(.5);filter:blur(10px)}
+.w{display:inline-block;white-space:nowrap}
+html:not(.fx-loading) .fx-go .ch,.fx-go .ch{animation:fxch .9s cubic-bezier(.2,1.3,.3,1) forwards;animation-delay:calc(var(--i)*38ms + .1s)}
+.gradient:has(.ch){background:none}
+.gradient .ch{background:linear-gradient(100deg,#36d7f9,#6889ff 40%,#c74afa 70%,#36d7f9);background-size:260% 100%;background-clip:text;-webkit-background-clip:text;color:transparent}
+.fx-go .gradient .ch{animation:fxch .9s cubic-bezier(.2,1.3,.3,1) forwards,fxshim 4s linear infinite;animation-delay:calc(var(--i)*38ms + .1s),calc(var(--i)*-180ms)}
+.gradient:not(:has(.ch)){background-size:250% 100%;animation:fxshim 5s linear infinite}
+.hero-art{animation:fxfloat 7s ease-in-out infinite}
+.hero-art img{transform:translate(var(--px,0px),var(--py,0px)) scale(1.04);transition:transform .25s ease-out}
+.hero-badge{position:relative;overflow:hidden}
+.hero-badge:after,.button:not(.secondary):after{content:'';position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);animation:fxshine 4.5s ease-in-out infinite;pointer-events:none}
+.art-caption{animation:fxfloat 5s ease-in-out infinite reverse}
+.eyebrow:before{animation:fxblink 1.8s ease-in-out infinite}
+.trust-item>.icon{animation:fxfloat 4s ease-in-out infinite}
+.trust-item:nth-child(2)>.icon{animation-delay:-1.3s}.trust-item:nth-child(3)>.icon{animation-delay:-2.6s}
+/* ---------- Image buffering: skeleton then blur-up ---------- */
+.art{background:linear-gradient(100deg,#0a1730 30%,#17335f 50%,#0a1730 70%) 0 0/300% 100%;animation:fxsk 1.4s linear infinite}
+.art.ok{animation:none;background:none}
+.fx-js .art img{opacity:0;filter:blur(16px)}
+.fx-js .art img.ld{opacity:1;filter:none;transition:opacity .9s,filter 1s}
+.art:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,#8fe9ff2e 50%,transparent 58%);transform:translateX(-130%);animation:fxsweep 6.5s ease-in-out 2s infinite;pointer-events:none;z-index:2}
+/* ---------- Cards, buttons ---------- */
+.tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out,border-color .2s,box-shadow .2s;will-change:transform}
+.tilt:before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#7c8bff33,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+.tilt:hover:before{opacity:1}
+.button{position:relative;overflow:hidden;translate:var(--bx,0) var(--by,0)}
+.fx-rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff7;transform:scale(0);animation:fxrip .65s ease-out forwards;pointer-events:none}
+.cta-banner{position:relative;border:2px solid transparent;background:radial-gradient(ellipse at 85% 0,#47268066,transparent 60%) padding-box,linear-gradient(110deg,#09203a,#111530) padding-box,conic-gradient(from var(--a),#39d9ff,#a352ff,#ff6b8a,#39d9ff) border-box;animation:fxa 6s linear infinite}
+/* reveal */
+.fx-r{opacity:0;transform:translate(var(--rx0,0),46px) rotateX(-16deg) scale(.93);filter:blur(10px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),filter .8s!important;transition-delay:var(--d,0s)!important}
+.fx-r.in{opacity:1;transform:none;filter:none}
+/* ---------- Steps, calculator, forms, success ---------- */
+.steps-grid:before{background:linear-gradient(90deg,#6d37ff,#08bfff,#eb9f55,#29e6bf,#6d37ff);background-size:200% 100%;animation:fxshim 6s linear infinite}
+.step-number{position:relative}
+.step-number:after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--step-color,#8771ff);animation:fxping 2.6s ease-out infinite}
+.step-card:nth-child(2) .step-number:after{animation-delay:.5s}.step-card:nth-child(3) .step-number:after{animation-delay:1s}.step-card:nth-child(4) .step-number:after{animation-delay:1.5s}
+.donut{transition:--part .8s cubic-bezier(.3,1.3,.5,1);box-shadow:0 0 44px #6a5cff44}
+.emi-amount.bump{animation:fxbump .45s ease-out}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6e7dff!important;box-shadow:0 0 0 3px #5a6dff33,0 0 22px #6a5cff40;transition:box-shadow .25s,border-color .25s}
+.form-card{animation:fxin .75s cubic-bezier(.2,.8,.2,1) both}
+.progress-item.current b{animation:fxglow 2s ease-in-out infinite}
+.progress-item.done b{animation:fxpop .6s cubic-bezier(.2,1.6,.3,1)}
+.success-symbol{position:relative;animation:fxpop 1s cubic-bezier(.2,1.6,.3,1) both}
+.success-symbol:before,.success-symbol:after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #5cffe0;animation:fxping 2.2s ease-out infinite}
+.success-symbol:after{animation-delay:1.1s}
+#fx-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9000}
+/* ---------- Keyframes ---------- */
+@keyframes fxspin{to{transform:rotate(360deg)}}
+@keyframes fxpulse{50%{transform:scale(1.95);filter:drop-shadow(0 0 12px #39d9ff)}}
+@keyframes fxch{to{opacity:1;transform:none;filter:none}}
+@keyframes fxshim{to{background-position:260% 0}}
+@keyframes fxfloat{50%{transform:translateY(-12px)}}
+@keyframes fxshine{0%,60%{left:-70%}100%{left:140%}}
+@keyframes fxsweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes fxsk{to{background-position:-300% 0}}
+@keyframes fxblink{50%{opacity:.3;transform:scale(1.6)}}
+@keyframes fxrip{to{transform:scale(18);opacity:0}}
+@keyframes fxa{to{--a:360deg}}
+@keyframes fxping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes fxbump{40%{transform:scale(1.08);text-shadow:0 0 30px #39d9ff}}
+@keyframes fxin{from{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px)}}
+@keyframes fxglow{50%{box-shadow:0 0 34px #a352ffaa,0 0 8px #39d9ff}}
+@keyframes fxpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.ch,.fx-r{opacity:1!important;transform:none!important;filter:none!important}#fx-canvas,#fx-cursor,#fx-loader{display:none}.fx-js .art img{opacity:1;filter:none}}
+@media(hover:none){#fx-cursor{display:none}}

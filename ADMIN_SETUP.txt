@@ -1,0 +1,70 @@
+LALWANI ENTERPRISES — CONTROL ROOM
+
+START THE CONNECTED WEBSITE + ADMIN
+1. Install Python 3.12 and the supplied dependencies:
+   python -m pip install -r requirements.txt
+2. Start this add-on launcher instead of app.py:
+   python admin_addon.py
+3. Enter a password of at least 12 characters at the terminal prompt.
+   You can instead set LALWANI_ADMIN_PASSWORD as an environment variable.
+4. Main website: http://localhost:8000/frontend/index.html
+   Application:  http://localhost:8000/frontend/apply.html
+   Admin:        http://localhost:8000/admin
+5. The new admin sign-in page uses username admin and your chosen password.
+   Sessions expire after 8 hours, on sign-out, or when the server restarts.
+   Five failed attempts from one IP cause a five-minute login cooldown.
+
+OTHER LAPTOPS / PCs
+Run ONE central server. On other computers in the same trusted network, replace
+localhost with its LAN IP (find it with ipconfig on Windows). Allow inbound TCP
+8000 on the server's private-network firewall. Keep the server running.
+For different networks, use a VPN or HTTPS hosting/reverse proxy; do not expose
+plain HTTP login or financial data to the public internet. Hosting/TLS/VPN is
+not provisioned by this ZIP. PORT can be set as an environment variable.
+Do not launch independent copies on each laptop: those use separate databases.
+
+DATABASE AND EXISTING RECORDS
+SQLite creates applications.db beside admin_addon.py on first launch. No extra
+SQL server is needed. Keep the database on the server's local disk.
+To upgrade, stop the old server, back up its database, then retain the existing
+applications.db alongside the new launcher. The schema migrates automatically
+without deleting old applications. Old records without submission history say
+that history is unavailable; timestamps are not invented. After a clean stop,
+back up applications.db. Do not copy just the DB while WAL writes are active;
+use a SQLite online backup or stop the server first.
+For a different location, set LALWANI_DB_PATH to an absolute file path.
+This ZIP contains no applicant database, seeded profiles or auto-fill fixtures.
+
+WORKFLOW
+- Personal, Financial and Loan details are saved when each valid step is
+  submitted. Merely typing without submitting is not saved.
+- The step is frozen while saving, and a failed save blocks advancement.
+- Incomplete names/phones are amber. After 30 minutes without a submission,
+  incomplete records show inactive; this is a follow-up signal, not proof of
+  abandonment. Browser closure is not tracked as an authoritative event.
+- Saved-model decisions update the same application: Approved, Rejected,
+  Approval pending amount, API Error. Admin cannot override model decisions.
+- Retrying the identical step does not erase a decision. Changing submitted
+  details clears the old result until evaluated again. Reopening a fresh form
+  starts a new record; an old decision is not overwritten.
+- Main website Save & Exit keeps its original browser draft behavior. Database
+  persistence occurs on valid Continue/Complete submissions, not every keystroke.
+
+DASHBOARD
+- Global summary cards; real seven-day submission chart (UTC).
+- Search/filter, server-side pagination (12 rows/page), and incomplete queue.
+- Detail drawer: Overview, Financial, Bank & assets, History. No raw JSON dump.
+- Export page downloads only the current displayed page, with CSV formula
+  protection. It is not an export of every filtered record.
+- Refresh automatically every 20 seconds while the dashboard is visible, or
+  click Refresh. An open detail drawer is a snapshot; close/reopen for new data.
+- List/history timestamps use your device timezone. Chart day buckets use UTC.
+- Keyboard / focuses search. Escape closes dialogs. Reduced motion is supported.
+
+FILES
+Original app.py, all original frontend files, notebooks, saved models,
+preprocessing files, requirements and training CSV are unchanged.
+Admin-only code: admin_addon.py, admin_bridge.js, admin_ui/.
+The launcher injects the small save bridge into served HTML; files on disk are
+not rewritten. Always use the add-on launcher for connected saving.
+See VERIFICATION_REPORT.md for actual tests and fixed issues.

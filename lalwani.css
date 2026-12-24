@@ -1,0 +1,42 @@
+/* Only the requested backdrop, brand identity and replacement opening sequence. */
+:root{--bg:#000;--header:#000000ed}
+body:not(.light){background:#000}
+body:not(.light) .site-header{background:#000000ed}
+body:not(.light) .site-footer{background:#000}
+/* Original card colours, artwork, typography and neon FX remain unchanged. */
+.brand{gap:9px;letter-spacing:0;flex-shrink:0}
+.le-brand-mark{width:40px;height:40px;object-fit:contain;flex-shrink:0}
+.le-brand-name{display:flex;flex-direction:column;gap:4px;font-size:20px;line-height:1.05;letter-spacing:-.4px}
+.le-brand-name .word-accent{font-size:12px;letter-spacing:1.25px;text-transform:uppercase}
+#fx-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;color:#f2f3ed;opacity:1;transition:opacity .6s ease,visibility .6s;overflow:hidden}
+#fx-loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.le-intro-center{position:relative;display:flex;align-items:center;flex-direction:column;max-width:100%;padding:25px}
+.le-name{display:flex;flex-direction:column;align-items:flex-start;line-height:.95;font-family:'Courier New',monospace;font-weight:900;font-size:clamp(25px,5.3vw,70px);letter-spacing:-.035em;transform:scale(1.4);transition:transform 1.2s cubic-bezier(.19,1,.22,1);animation:le-logo-pop .45s cubic-bezier(.2,.8,.2,1) .55s both}
+.le-row{display:flex;align-items:center;white-space:nowrap;transition:transform 1.2s cubic-bezier(.19,1,.22,1);will-change:transform}
+.le-initial{position:relative;z-index:2;color:#f0f1ed;text-shadow:.08em .08em #000}
+.le-top{transform:translate(.35em,.55em);z-index:2}.le-bottom{transform:translate(0,0);z-index:1}
+.le-tail{display:inline-block;overflow:hidden;width:0;opacity:0;position:relative;margin-left:.015em;vertical-align:bottom}
+.le-expand .le-name{transform:scale(1)}
+.le-expand .le-top{transform:translate(0,0)}.le-expand .le-bottom{transform:translate(.7em,.1em)}
+.le-expand .le-tail-top{opacity:1;animation:le-type-top .6s steps(6,end) .6s forwards}
+.le-expand .le-tail-bottom{opacity:1;animation:le-type-bottom .9s steps(9,end) .7s forwards}
+.le-skip{position:absolute;right:30px;bottom:25px;padding:10px 0;color:#a5b9d5;background:transparent;font-size:11px;letter-spacing:.06em}.le-skip:hover{color:#fff}.le-skip span{margin-left:10px}
+.le-quick .le-name{animation:none;transform:scale(1)}.le-quick .le-top{transform:none}.le-quick .le-bottom{transform:translate(.7em,.1em)}
+.le-quick .le-tail-top{width:6ch;opacity:1;animation:none}.le-quick .le-tail-bottom{width:9ch;opacity:1;animation:none}.le-quick .le-buffer,.le-quick @keyframes le-logo-pop{from{opacity:0;filter:blur(4px);scale:.65}to{opacity:1;filter:none;scale:1}}
+@keyframes le-type-top{to{width:6ch}}
+@keyframes le-type-bottom{to{width:9ch}}
+@media(max-width:1100px){.header-inner{gap:14px}.main-nav{gap:18px}.le-brand-name{font-size:18px}.le-brand-mark{width:36px;height:36px}.le-brand-name .word-accent{font-size:10px}}
+@media(max-width:400px){.le-name{font-size:25px}.le-skip{right:20px;bottom:20px}}
+@media(prefers-reduced-motion:reduce){#fx-loader{display:none}.le-name,.le-tail,.le-row{animation:none!important;transition:none!important}html.fx-loading,html.fx-loading body{overflow:auto}}
+
+/* The same custom LE mark appears first, before the initials unfold. */
+.le-intro-logo{position:absolute;top:18px;left:50%;width:clamp(60px,8vw,100px);height:clamp(60px,8vw,100px);transform:translateX(-50%);animation:le-mark-in .45s ease both,le-mark-out .3s ease .6s forwards}
+.le-quick .le-intro-logo{display:none}
+@keyframes le-mark-in{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@keyframes le-mark-out{to{opacity:0;visibility:hidden}}
+
+/* Crop only the hero artwork; no rectangular cut-out over the image. */
+.hero-art{clip-path:none}
+
+/* Hide obsolete loading decoration even if an older script is cached. */
+#fx-loader .le-buffer,#fx-loader .le-loading,#fx-loader .le-caret{display:none!important}
